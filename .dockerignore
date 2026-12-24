@@ -1,7 +1,10 @@
 .git
-.env
 .vscode
 data
+ssl
+.env
 debug-trace.zip
+default.conf
+nginx.conf
 
 node_modules
