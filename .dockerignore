@@ -1,0 +1,7 @@
+.git
+.env
+.vscode
+data
+debug-trace.zip
+
+node_modules

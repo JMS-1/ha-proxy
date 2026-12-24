@@ -1,0 +1,14 @@
+
+services:
+  ha-screenshot:
+    build: .
+    container_name: ha-screenshot
+    restart: unless-stopped
+    ports:
+      - "29492:29492"
+    env_file:
+      - .env
+    init: true
+    shm_size: 1gb
+    security_opt:
+      - no-new-privileges:true
