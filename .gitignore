@@ -1,5 +1,7 @@
 /data
-/node_modules
-/debug-trace.zip
-/.env
 /ssl
+/.env
+/auth
+/debug-trace.zip
+
+/node_modules

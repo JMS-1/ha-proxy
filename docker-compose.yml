@@ -20,6 +20,7 @@ services:
       - ./nginx.conf:/etc/nginx/nginx.conf:Z
       - ./default.conf:/etc/nginx/conf.d/default.conf:Z
       - ./ssl:/etc/nginx/keys:Z
+      - ./auth:/etc/nginx/basic_auth:Z
     logging:
       driver: "json-file"
       options:
