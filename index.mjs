@@ -244,26 +244,45 @@ app.get("/", (req, res) => {
     <!DOCTYPE html>
     <html lang="de">
     <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Home Assistant Dashboard</title>
-    <style>
-        * { box-sizing: border-box; }
-        body {
-            margin: 0;
-            background: #111;
-            color: white;
-            font-family: sans-serif;
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <title>Home Assistant Dashboard</title>
+      <style>
+          * { box-sizing: border-box; }
+          body {
+              margin: 0;
+              background: #111;
+              color: white;
+              font-family: sans-serif;
+          }
+          img {
+              display: block;
+              width: 100vw;
+              object-fit: contain;
+          }
+          div {
+            position: fixed;
+            top: 0.5em;
+            right: 0.5em;
+            color: #0000ff;
+          }
+      </style>
+      <script>
+        function updateTime() {
+          setInterval(() => {
+            const now = new Date();
+
+            document.getElementById("time").innerText = 
+              now.getHours().toString().padStart(2, "0") + ":" +
+              now.getMinutes().toString().padStart(2, "0") + ":" +
+              now.getSeconds().toString().padStart(2, "0")
+            }, 500)
         }
-        img {
-            display: block;
-            width: 100vw;
-            object-fit: contain;
-        }
-    </style>
+      </script>
     </head>
-    <body>
+    <body onload="updateTime()">
         <img src="/stream.mjpg" alt="Home Assistant Dashboard">
+        <div id="time"></div>
     </body>
     </html>`);
 });
