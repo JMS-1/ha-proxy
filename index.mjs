@@ -10,8 +10,8 @@ const password = process.env.HA_PASS;
 const refreshInterval = 5000;
 const jpegQuality = 82;
 
-const imgWidth = 1920;
-const imgHeight = 1080;
+const imgWidth = Number(process.env.HA_WIDTH || 440);
+const imgHeight = Number(process.env.HA_HEIGHT || 3520);
 
 const profileDir = "data/chromium";
 
@@ -258,7 +258,6 @@ app.get("/", (req, res) => {
         img {
             display: block;
             width: 100vw;
-            height: 100vh;
             object-fit: contain;
         }
     </style>
